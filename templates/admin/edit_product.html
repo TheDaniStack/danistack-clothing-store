@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}
+    DaniStack | Edit Product
+{% endblock %}
+
+{% block content %}
+<main>
+    <h1>Edit Product</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label for="name">Product Name</label>
+        <input
+            id="name"
+            type="text"
+            name="name"
+            placeholder="Enter product name"
+            required
+        >
+
+        <label for="description">Description</label>
+        <textarea
+            id="description"
+            name="description"
+            placeholder="Enter a description"
+            required
+        ></textarea>
+
+        <label for="price">Price</label>
+        <input
+            id="price"
+            type="number"
+            name="price"
+            step="0.01"
+            required
+        >
+
+        <label for="image">Product Image</label>
+        <input
+            id="image"
+            type="file"
+            name="image"
+            accept="image/*"
+        >
+
+        <label for="sizes">Available Sizes</label>
+        <input
+            id="sizes"
+            type="text"
+            name="sizes"
+            placeholder="S, M, L, XL"
+            required
+        >
+
+        <label for="stock">Stock Quantity</label>
+        <input
+            id="stock"
+            type="number"
+            name="stock"
+            min="0"
+            required
+        >
+
+        <button type="submit">Update Product</button>
+
+    </form>
+</main>
+{% endblock %}

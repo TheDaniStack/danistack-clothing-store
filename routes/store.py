@@ -24,3 +24,7 @@ def contact():
 @store.route("/cart")
 def cart():
     return render_template("cart.html")
+
+@store.route("/product")
+def product():
+    return render_template("product.html")
