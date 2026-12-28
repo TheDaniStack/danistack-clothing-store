@@ -1,0 +1,42 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+    DaniStack | Manage Products
+{% endblock %}
+
+{% block content %}
+
+<main>
+    <h1>Manage Products</h1>
+
+    <a href="{{ url_for('admin.add_product') }}">
+        Add New Product
+    </a>
+
+    <section>
+
+        {% for product in all_products %}
+
+            <div class="product">
+
+                <h2>{{ product[1] }}</h2>
+
+                <p>{{ product[2] }}</p>
+
+                <p>Price: ₦{{ product[3] }}</p>
+
+                <p>Image filename: {{ product[4] }}</p>
+
+            </div>
+
+        {% else %}
+
+            <p>No products available yet.</p>
+
+        {% endfor %}
+
+    </section>
+</main>
+
+{% endblock %}

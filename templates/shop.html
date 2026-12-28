@@ -9,6 +9,16 @@
     <h1>Our Shop</h1>
 
     <section>
+        {% for product in products %}
+            <div>
+                <h2>{{ product[1] }}</h2>
+                <p>{{ product[2] }}</p>
+                <p>₦{{ product[3] }}</p>
+                <img src="{{ url_for('static', filename='uploads/' + product[4]) }}">
+            </div>
+        {% else %}
+            <p>No products available yet.</p>
+        {% endfor %}
     </section>
 </main>
 {% endblock %}

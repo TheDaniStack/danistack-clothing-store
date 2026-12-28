@@ -1,5 +1,6 @@
 from flask import Blueprint, render_template
 store = Blueprint("store", __name__)
+from database import get_db_connection
 
 @store.route("/")
 def home():
@@ -7,7 +8,18 @@ def home():
 
 @store.route("/shop")
 def shop():
-    return render_template("shop.html")
+    connection = get_db_connection()
+    cursor = connection.cursor()
+
+    cursor.execute("SELECT * FROM products")
+    products = cursor.fetchall()
+
+    connection.close()
+    
+    return render_template(
+        "shop.html",
+        products = products
+    )
 
 @store.route("/collections")
 def collections():
