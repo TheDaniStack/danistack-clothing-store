@@ -26,7 +26,11 @@
 
                 <p>Price: ₦{{ product[3] }}</p>
 
-                <p>Image filename: {{ product[4] }}</p>
+                <img
+                    src="{{ url_for('uploaded_file', filename=product[4]) }}"
+                    alt="{{ product[1] }}"
+                    width="150"
+                >
 
             </div>
 

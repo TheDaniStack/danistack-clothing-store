@@ -1,24 +1,80 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 
 {% block title %}
     DaniStack | Shop
 {% endblock %}
 
 {% block content %}
+
 <main>
     <h1>Our Shop</h1>
 
     <section>
+
         {% for product in products %}
-            <div>
-                <h2>{{ product[1] }}</h2>
+
+            <div class="product" data-product-id="{{ product[0] }}">
+
+                <h2 class="product-name">{{ product[1] }}</h2>
+
                 <p>{{ product[2] }}</p>
-                <p>₦{{ product[3] }}</p>
-                <img src="{{ url_for('static', filename='uploads/' + product[4]) }}">
+
+                <p class="product-price" data-price="{{ product[3] }}">
+                    Price: ₦{{ product[3] }}
+                </p>
+
+                <!-- Product image -->
+                <img
+                    src="{{ url_for('uploaded_file', filename=product[4]) }}"
+                    alt="{{ product[1] }}"
+                    width="150"
+                >
+
+                <!-- Available sizes and stock -->
+                <h3>Available Sizes</h3>
+
+                <select name="size">
+
+                    {% for size in sizes %}
+
+                        {% if size[1] == product[0] %}
+
+                            <option
+                                value="{{ size[2] }}"
+                                {% if size[3] == 0 %}disabled{% endif %}
+                            >
+                                {{ size[2] }} - Stock: {{ size[3] }}
+                                {% if size[3] == 0 %}(Sold Out){% endif %}
+                            </option>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                </select>
+
+                <!-- Product quantity -->
+                <input
+                    type="number"
+                    name="quantity"
+                    min="1"
+                    value="1"
+                >
+
+                <!-- Add to cart -->
+                <button class="add-to-cart" type="button">
+                    Add to Cart
+                </button>
+
             </div>
+
         {% else %}
+
             <p>No products available yet.</p>
+
         {% endfor %}
+
     </section>
 </main>
+
 {% endblock %}

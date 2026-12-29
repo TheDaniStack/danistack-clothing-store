@@ -14,11 +14,15 @@ def shop():
     cursor.execute("SELECT * FROM products")
     products = cursor.fetchall()
 
+    cursor.execute("SELECT * FROM product_sizes")
+    sizes = cursor.fetchall()
+
     connection.close()
     
     return render_template(
         "shop.html",
-        products = products
+        products = products,
+        sizes=sizes
     )
 
 @store.route("/collections")
