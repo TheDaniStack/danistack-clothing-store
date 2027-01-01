@@ -126,9 +126,26 @@ def add_product():
 
 
 # Edit product
-@admin.route("/admin/products/edit")
-def edit_product():
-    return render_template("admin/edit_product.html")
+@admin.route("/admin/products/edit/<int:product_id>")
+def edit_product(product_id):
+    connection = get_db_connection()
+    cursor = connection.cursor()
+
+    cursor.execute(
+        "SELECT * FROM products WHERE id = ?",
+        (product_id,)
+    )
+
+    results = cursor.fetchone()
+    connection.close()
+
+    if results is None:
+        return "Product not found", 404
+    
+    return render_template(
+        "admin/edit_product.html",
+        results=results
+    )
 
 
 # Delete product
@@ -150,6 +167,7 @@ def manage_products():
     all_products = cursor.fetchall()
 
     connection.close()
+
     
     return render_template(
         "admin/products.html",
